@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TYPE SAFARI · Actividad 01 · CERTUS Tipografía</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================
+   VARIABLES & RESET
+   ============================ */
+:root {
+  --navy:       #002387;
+  --navy-dark:  #00165c;
+  --navy-mid:   #0a2fa8;
+  --pink:       #f72585;
+  --pink-soft:  #ff5ca8;
+  --mint:       #eff7f6;
+  --mint-2:     #c8e8e4;
+  --white:      #ffffff;
+  --off-white:  #f9f9fb;
+  --gray-100:   #f0f0f4;
+  --gray-300:   #c8c8d8;
+  --gray-500:   #8888a8;
+  --gray-700:   #44445a;
+  --text:       #0a0a1e;
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  20px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--off-white);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ============================
+   HEADER HERO
+   ============================ */
+.hero {
+  background: var(--navy-dark);
+  position: relative; overflow: hidden;
+  padding: 3.5rem 5% 3rem;
+  border-bottom: 3px solid var(--pink);
+}
+/* Grid de fondo sutil */
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(247,37,133,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(247,37,133,.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+  pointer-events: none;
+}
+/* Letras decorativas de fondo */
+.hero-bg-letters {
+  position: absolute; right: -2%; top: -10%;
+  font-family: 'Playfair Display', serif;
+  font-size: 28rem; font-weight: 900; line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(247,37,133,.12);
+  pointer-events: none; user-select: none;
+  letter-spacing: -0.05em;
+}
+.hero-inner {
+  position: relative; z-index: 2;
+  max-width: 860px;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(247,37,133,.15);
+  border: 1px solid rgba(247,37,133,.3);
+  color: var(--pink-soft);
+  font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  padding: 5px 14px; border-radius: 20px; margin-bottom: 1.5rem;
+}
+.hero-badge-dot { width: 6px; height: 6px; background: var(--pink); border-radius: 50%; animation: blink 1.8s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.6rem, 5vw, 4.2rem);
+  font-weight: 900; line-height: 1.02;
+  color: var(--white); margin-bottom: 1rem;
+  letter-spacing: -.02em;
+}
+.hero-title span { color: var(--pink); }
+.hero-subtitle {
+  font-size: 1.05rem; color: rgba(255,255,255,.65);
+  line-height: 1.75; max-width: 600px; margin-bottom: 2rem;
+}
+.hero-meta {
+  display: flex; flex-wrap: wrap; gap: 1.5rem;
+  border-top: 1px solid rgba(255,255,255,.1);
+  padding-top: 1.5rem;
+}
+.hero-meta-item {
+  display: flex; flex-direction: column; gap: 2px;
+}
+.hero-meta-label {
+  font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: rgba(255,255,255,.35);
+}
+.hero-meta-value {
+  font-size: .92rem; font-weight: 600; color: var(--white);
+}
+.hero-meta-value.pink { color: var(--pink); }
+
+/* ============================
+   PROGRESS BAR
+   ============================ */
+.progress-bar-wrap {
+  background: var(--navy);
+  padding: 1rem 5%;
+  display: flex; align-items: center; gap: 2rem;
+  position: sticky; top: 0; z-index: 50;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.progress-label {
+  font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: rgba(255,255,255,.5); white-space: nowrap;
+}
+.progress-track {
+  flex: 1; height: 4px; background: rgba(255,255,255,.1); border-radius: 4px; overflow: hidden;
+}
+.progress-fill {
+  height: 100%; background: var(--pink); border-radius: 4px;
+  width: 0%; transition: width .4s cubic-bezier(.4,0,.2,1);
+}
+.progress-count {
+  font-family: 'DM Mono', monospace;
+  font-size: .82rem; font-weight: 500; color: var(--pink);
+  white-space: nowrap;
+}
+
+/* ============================
+   MAIN LAYOUT
+   ============================ */
+.main-wrap {
+  max-width: 1100px; margin: 0 auto;
+  padding: 3rem 5% 5rem;
+}
+
+/* ============================
+   INSTRUCCIONES
+   ============================ */
+.instrucciones {
+  background: var(--white);
+  border: 1px solid var(--gray-100);
+  border-radius: var(--radius-lg);
+  padding: 2rem 2.5rem;
+  margin-bottom: 3rem;
+  display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: start;
+  box-shadow: 0 2px 20px rgba(0,35,135,.05);
+}
+.inst-icon {
+  width: 56px; height: 56px; flex-shrink: 0;
+  background: var(--navy);
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+}
+.inst-label {
+  font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--pink); margin-bottom: .5rem;
+}
+.inst-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem; font-weight: 700; margin-bottom: .75rem; color: var(--navy-dark);
+}
+.inst-body {
+  font-size: .9rem; color: var(--gray-700); line-height: 1.75;
+}
+.inst-steps {
+  margin-top: 1rem; display: flex; flex-direction: column; gap: .5rem;
+}
+.inst-step {
+  display: flex; gap: .75rem; align-items: flex-start;
+  padding: .6rem .75rem;
+  background: var(--off-white); border-radius: 8px;
+  font-size: .85rem; color: var(--gray-700); line-height: 1.55;
+}
+.inst-step-num {
+  min-width: 22px; height: 22px;
+  background: var(--pink); color: var(--white);
+  border-radius: 50%; font-size: .72rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 1px;
+}
+.sources-row {
+  display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem;
+}
+.source-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--navy);
+  color: var(--mint); border-radius: 8px;
+  font-size: .78rem; font-weight: 500;
+  padding: 6px 12px; text-decoration: none;
+  transition: background .2s;
+}
+.source-pill:hover { background: var(--pink); color: white; }
+.source-pill::before { content: '↗'; font-size: .72rem; opacity: .7; }
+
+/* ============================
+   FICHAS DE CAZADOR
+   ============================ */
+.fichas-section-header {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;
+}
+.fichas-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; font-weight: 700; color: var(--navy-dark);
+}
+.fichas-subtitle {
+  font-size: .82rem; color: var(--gray-500);
+}
+.btn-add {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--pink); color: white;
+  border: none; cursor: pointer;
+  padding: 10px 20px; border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .85rem; font-weight: 600;
+  transition: background .2s, transform .15s;
+}
+.btn-add:hover { background: var(--pink-soft); transform: translateY(-2px); }
+
+.fichas-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+/* FICHA CARD */
+.ficha-card {
+  background: var(--white);
+  border: 1.5px solid var(--gray-100);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 2px 16px rgba(0,35,135,.06);
+  transition: border-color .2s, box-shadow .2s;
+  animation: slideUp .35s cubic-bezier(.4,0,.2,1) both;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.ficha-card:focus-within {
+  border-color: var(--pink);
+  box-shadow: 0 4px 24px rgba(247,37,133,.12);
+}
+
+/* Header de ficha */
+.ficha-header {
+  background: var(--navy-dark);
+  padding: 1.25rem 1.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.ficha-num {
+  font-family: 'DM Mono', monospace;
+  font-size: .72rem; color: var(--pink); font-weight: 500; letter-spacing: .06em;
+}
+.ficha-delete {
+  background: rgba(247,37,133,.15); border: none; cursor: pointer;
+  width: 28px; height: 28px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--pink); font-size: 1rem;
+  transition: background .2s;
+}
+.ficha-delete:hover { background: rgba(247,37,133,.35); }
+
+/* Área de vista previa de tipografía */
+.ficha-preview {
+  min-height: 100px;
+  background: var(--gray-100);
+  display: flex; align-items: center; justify-content: center;
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--gray-100);
+  position: relative; overflow: hidden;
+}
+.ficha-preview-text {
+  font-size: 3rem; font-weight: 700; line-height: 1;
+  color: var(--navy-dark); text-align: center;
+  transition: all .3s;
+  word-break: break-all;
+  max-width: 100%;
+}
+.ficha-preview-hint {
+  position: absolute; bottom: 6px; right: 10px;
+  font-size: .65rem; color: var(--gray-300); font-style: italic;
+}
+
+/* Cuerpo de ficha */
+.ficha-body { padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+
+.field-group { display: flex; flex-direction: column; gap: 4px; }
+.field-label {
+  font-size: .68rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+  color: var(--gray-500);
+}
+.field-input, .field-textarea, .field-select {
+  font-family: 'DM Sans', sans-serif;
+  font-size: .88rem; color: var(--text);
+  background: var(--off-white);
+  border: 1.5px solid var(--gray-100);
+  border-radius: 8px; padding: .6rem .9rem;
+  transition: border-color .15s;
+  width: 100%;
+}
+.field-input:focus, .field-textarea:focus, .field-select:focus {
+  outline: none; border-color: var(--pink);
+  background: var(--white);
+}
+.field-textarea { resize: vertical; min-height: 70px; line-height: 1.55; }
+.field-select { cursor: pointer; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center; padding-right: 2rem;
+}
+
+/* Escala de percepción */
+.perception-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: .5rem;
+}
+.perception-item { display: flex; flex-direction: column; gap: 3px; }
+.perception-scale {
+  display: flex; gap: 4px;
+}
+.scale-btn {
+  flex: 1; height: 28px;
+  background: var(--gray-100); border: none; cursor: pointer;
+  border-radius: 4px;
+  font-size: .65rem; font-weight: 600; color: var(--gray-500);
+  transition: background .15s, color .15s;
+}
+.scale-btn:hover { background: rgba(247,37,133,.15); color: var(--pink); }
+.scale-btn.active { background: var(--pink); color: white; }
+
+/* Tags de categoría */
+.tags-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag-btn {
+  padding: 4px 10px; border-radius: 20px;
+  font-size: .72rem; font-weight: 600; cursor: pointer;
+  background: var(--gray-100); border: 1.5px solid transparent;
+  color: var(--gray-700);
+  transition: all .15s;
+}
+.tag-btn:hover { border-color: var(--pink); color: var(--pink); }
+.tag-btn.active { background: var(--pink); color: white; border-color: var(--pink); }
+
+/* Imagen / URL */
+.img-input-wrap {
+  display: flex; gap: 8px;
+}
+.img-input-wrap .field-input { flex: 1; }
+.img-preview-thumb {
+  width: 40px; height: 40px; object-fit: cover; border-radius: 6px;
+  border: 1.5px solid var(--gray-100); display: none;
+}
+
+/* Footer de ficha */
+.ficha-footer {
+  padding: .75rem 1.5rem;
+  background: var(--off-white); border-top: 1px solid var(--gray-100);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.ficha-status {
+  font-size: .72rem; font-weight: 600;
+  display: flex; align-items: center; gap: 5px;
+  color: var(--gray-500);
+}
+.ficha-status.complete { color: #1a9e60; }
+.ficha-completeness {
+  font-family: 'DM Mono', monospace;
+  font-size: .72rem; color: var(--gray-500);
+}
+
+/* ============================
+   PLACEHOLDER VACÍO
+   ============================ */
+.empty-state {
+  grid-column: 1/-1;
+  padding: 4rem 2rem; text-align: center;
+  border: 2px dashed var(--gray-300);
+  border-radius: var(--radius-lg);
+  color: var(--gray-500);
+}
+.empty-state-icon { font-size: 3rem; margin-bottom: 1rem; display: block; }
+.empty-state-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--gray-700); margin-bottom: .5rem; }
+.empty-state-desc { font-size: .88rem; line-height: 1.65; max-width: 380px; margin: 0 auto 1.5rem; }
+
+/* ============================
+   PANEL DE EXPORTACIÓN
+   ============================ */
+.export-panel {
+  margin-top: 3.5rem;
+  background: var(--navy-dark);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 4px 32px rgba(0,22,92,.25);
+}
+.export-header {
+  background: var(--pink);
+  padding: 1.25rem 2rem;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+}
+.export-header-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem; font-weight: 700; color: white;
+}
+.export-header-sub { font-size: .82rem; color: rgba(255,255,255,.75); margin-top: 2px; }
+.btn-export {
+  background: white; color: var(--pink);
+  border: none; cursor: pointer;
+  padding: 10px 22px; border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .85rem; font-weight: 700;
+  display: flex; align-items: center; gap: 8px;
+  transition: transform .15s, box-shadow .15s;
+}
+.btn-export:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,.2); }
+.export-body { padding: 2rem; }
+.export-preview {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 12px;
+  padding: 1.5rem;
+  font-family: 'DM Mono', monospace;
+  font-size: .78rem; color: rgba(255,255,255,.75);
+  line-height: 1.8;
+  white-space: pre-wrap; word-break: break-word;
+  min-height: 100px;
+  max-height: 300px; overflow-y: auto;
+}
+.export-hint {
+  margin-top: .75rem;
+  font-size: .78rem; color: rgba(255,255,255,.4);
+  line-height: 1.55;
+}
+.export-hint a { color: var(--mint-2); }
+.milanote-steps {
+  margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 1rem;
+}
+.milanote-step {
+  flex: 1; min-width: 160px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 10px; padding: 1rem;
+}
+.milanote-step-num {
+  font-family: 'DM Mono', monospace;
+  font-size: .68rem; color: var(--pink); margin-bottom: .4rem;
+}
+.milanote-step-text { font-size: .8rem; color: rgba(255,255,255,.65); line-height: 1.55; }
+
+/* ============================
+   COPY FEEDBACK
+   ============================ */
+.copy-feedback {
+  display: inline-block;
+  background: #1a9e60; color: white;
+  padding: 3px 10px; border-radius: 20px;
+  font-size: .72rem; font-weight: 600;
+  opacity: 0; transition: opacity .25s;
+  margin-left: 8px;
+}
+.copy-feedback.show { opacity: 1; }
+
+/* ============================
+   FOOTER
+   ============================ */
+.page-footer {
+  background: var(--navy-dark);
+  border-top: 3px solid var(--pink);
+  padding: 1.5rem 5%;
+  text-align: center;
+  font-size: .78rem; color: rgba(255,255,255,.35);
+}
+.page-footer strong { color: rgba(255,255,255,.6); }
+
+@media (max-width: 600px) {
+  .instrucciones { grid-template-columns: 1fr; }
+  .inst-icon { display: none; }
+  .hero-bg-letters { font-size: 12rem; }
+  .fichas-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- =================== HERO =================== -->
+<header class="hero">
+  <div class="hero-bg-letters" aria-hidden="true">Aa</div>
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Actividad 01 · Tipografía · Semana 1
+    </div>
+    <h1 class="hero-title">
+      TYPE<br><span>SAFARI</span>
+    </h1>
+    <p class="hero-subtitle">
+      Sal a cazar fuentes tipográficas en la web. Explora los mejores repositorios de carteles tipográficos, encuentra fuentes que te hablen, y documenta tu colección en fichas de cazador para armar tu tablero en Milanote.
+    </p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Duración</span>
+        <span class="hero-meta-value">50 minutos</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Modalidad</span>
+        <span class="hero-meta-value">Individual · Virtual</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Mínimo de fichas</span>
+        <span class="hero-meta-value pink">3 fuentes</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Entrega</span>
+        <span class="hero-meta-value">Tablero Milanote compartido</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- =================== PROGRESS =================== -->
+<div class="progress-bar-wrap">
+  <span class="progress-label">Fichas completadas</span>
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+  <span class="progress-count" id="progressCount">0 / 3</span>
+</div>
+
+<!-- =================== MAIN =================== -->
+<main class="main-wrap">
+
+  <!-- INSTRUCCIONES -->
+  <div class="instrucciones">
+    <div class="inst-icon" aria-hidden="true">🔍</div>
+    <div>
+      <p class="inst-label">¿Cómo funciona?</p>
+      <h2 class="inst-title">Tu misión: convertirte en cazador de fuentes</h2>
+      <p class="inst-body">Explora los repositorios de referencia, identifica 3 fuentes tipográficas que te llamen la atención por razones distintas (una por su carácter histórico, otra por su uso en marca, otra por su expresividad), y rellena una ficha por cada una. Al final, el sistema genera un resumen que pegas directamente en tu tablero de Milanote.</p>
+      <div class="inst-steps">
+        <div class="inst-step">
+          <span class="inst-step-num">1</span>
+          <span>Abre los repositorios de referencia en una nueva pestaña y navega libremente durante 10 minutos. No elijas todavía; solo observa y deja que algo te llame la atención.</span>
+        </div>
+        <div class="inst-step">
+          <span class="inst-step-num">2</span>
+          <span>Cuando encuentres una fuente que te interese, vuelve aquí y haz clic en <strong>+ Nueva ficha</strong>. Completa todos los campos con criterio.</span>
+        </div>
+        <div class="inst-step">
+          <span class="inst-step-num">3</span>
+          <span>En el campo <em>Vista previa</em>, escribe el nombre de la fuente: la tarjeta mostrará cómo lucirán esas letras con esa fuente cargada.</span>
+        </div>
+        <div class="inst-step">
+          <span class="inst-step-num">4</span>
+          <span>Al completar 3 fichas, el panel de exportación se activa. Copia el texto generado y pégalo en tu tablero de Milanote como nota de texto.</span>
+        </div>
+      </div>
+      <div class="sources-row">
+        <a href="https://www.typographicposters.com/" target="_blank" rel="noopener" class="source-pill">Typographic Posters</a>
+        <a href="https://type-01.com/type-posters-top-30-studios-designers-projects-for-type-inspiration/" target="_blank" rel="noopener" class="source-pill">Type-01 Top 30</a>
+        <a href="https://fonts.google.com" target="_blank" rel="noopener" class="source-pill">Google Fonts</a>
+        <a href="https://www.myfonts.com" target="_blank" rel="noopener" class="source-pill">MyFonts</a>
+        <a href="https://typography.com" target="_blank" rel="noopener" class="source-pill">Hoefler & Co.</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FICHAS GRID -->
+  <div class="fichas-section-header">
+    <div>
+      <h2 class="fichas-title">Mis fichas de cazador</h2>
+      <p class="fichas-subtitle">Completa al menos 3 fichas para activar la exportación a Milanote</p>
+    </div>
+    <button class="btn-add" onclick="addFicha()">+ Nueva ficha</button>
+  </div>
+
+  <div class="fichas-grid" id="fichasGrid">
+    <!-- Estado vacío inicial -->
+    <div class="empty-state" id="emptyState">
+      <span class="empty-state-icon">🎯</span>
+      <h3 class="empty-state-title">Aún no hay fichas</h3>
+      <p class="empty-state-desc">Explora los repositorios de arriba, encuentra una fuente que te seduzca y haz clic en <strong>+ Nueva ficha</strong> para comenzar tu colección.</p>
+      <button class="btn-add" onclick="addFicha()">Crear mi primera ficha</button>
+    </div>
+  </div>
+
+  <!-- PANEL DE EXPORTACIÓN -->
+  <div class="export-panel" id="exportPanel" style="opacity:.35; pointer-events:none; transition:opacity .4s;">
+    <div class="export-header">
+      <div>
+        <h3 class="export-header-title">📋 Exportar a Milanote</h3>
+        <p class="export-header-sub">Copia este resumen y pégalo como nota en tu tablero</p>
+      </div>
+      <div style="display:flex; align-items:center; gap:.75rem;">
+        <span class="copy-feedback" id="copyFeedback">¡Copiado!</span>
+        <button class="btn-export" onclick="copyExport()">Copiar texto ↗</button>
+      </div>
+    </div>
+    <div class="export-body">
+      <div class="export-preview" id="exportPreview">
+        Completa al menos 3 fichas para generar el resumen...
+      </div>
+      <p class="export-hint">
+        Luego de copiar, ve a tu tablero en <a href="https://milanote.com/es" target="_blank">milanote.com</a> →
+        haz clic derecho en el tablero → <strong>Agregar nota</strong> → pega el texto.
+        Recuerda también arrastrar capturas de pantalla de los carteles que encontraste.
+      </p>
+      <div class="milanote-steps">
+        <div class="milanote-step">
+          <p class="milanote-step-num">PASO 01</p>
+          <p class="milanote-step-text">Abre tu tablero Milanote y crea una sección titulada <strong>"TYPE SAFARI · Semana 1"</strong></p>
+        </div>
+        <div class="milanote-step">
+          <p class="milanote-step-num">PASO 02</p>
+          <p class="milanote-step-text">Pega el texto exportado como una nota. Luego añade capturas de los carteles que encontraste.</p>
+        </div>
+        <div class="milanote-step">
+          <p class="milanote-step-num">PASO 03</p>
+          <p class="milanote-step-text">Conecta cada captura con su ficha usando las flechas de Milanote para crear tu mapa visual.</p>
+        </div>
+        <div class="milanote-step">
+          <p class="milanote-step-num">PASO 04</p>
+          <p class="milanote-step-text">Comparte el link de tu tablero en el canal del curso antes de que termine la sesión.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="page-footer">
+  <strong>TYPE SAFARI · Actividad 01</strong> · Tipografía · Ciclo 1 · CERTUS Diseño Gráfico · Semana 1 de 8
+</footer>
+
+<!-- =================== JAVASCRIPT =================== -->
+<script>
+/* =========================================
+   ESTADO DE LA APLICACIÓN
+   ========================================= */
+let fichas = [];        // Array de objetos ficha
+let fichaCount = 0;     // Contador incremental de IDs
+
+const TAGS_OPCIONES = ['Serif', 'Sans-Serif', 'Display', 'Script', 'Monoespaciada', 'Experimental', 'Geométrica', 'Humanista', 'Grotesca', 'Slab Serif'];
+const CATEGORIAS_USO = ['Editorial', 'Branding / Identidad', 'Packaging', 'Señalética', 'Digital / App', 'Publicidad', 'Arte / Experimental'];
+const PERSONALIDADES = ['Moderna', 'Clásica', 'Elegante', 'Industrial', 'Juguetona', 'Seria', 'Expresiva', 'Neutra'];
+
+/* =========================================
+   CREAR NUEVA FICHA
+   ========================================= */
+function addFicha() {
+  fichaCount++;
+  const id = fichaCount;
+  const ficha = { id, completeness: 0 };
+  fichas.push(ficha);
+
+  // Ocultar empty state
+  const empty = document.getElementById('emptyState');
+  if (empty) empty.style.display = 'none';
+
+  // Crear el HTML de la tarjeta
+  const card = document.createElement('div');
+  card.className = 'ficha-card';
+  card.id = `ficha-${id}`;
+  card.setAttribute('data-id', id);
+  card.innerHTML = buildFichaHTML(id);
+
+  document.getElementById('fichasGrid').appendChild(card);
+
+  // Inicializar eventos de la ficha
+  initFichaEvents(id);
+
+  updateProgress();
+  updateExport();
+
+  // Scroll a la nueva ficha
+  setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
+}
+
+/* =========================================
+   CONSTRUIR HTML DE FICHA
+   ========================================= */
+function buildFichaHTML(id) {
+  const tagsHTML = TAGS_OPCIONES.map(t =>
+    `<button type="button" class="tag-btn" onclick="toggleTag(${id}, '${t}', this)">${t}</button>`
+  ).join('');
+
+  const catOptions = CATEGORIAS_USO.map(c =>
+    `<option value="${c}">${c}</option>`
+  ).join('');
+
+  const percCols = [
+    ['Legibilidad', ['Baja','Media','Alta']],
+    ['Expresividad', ['Sutil','Media','Alta']],
+  ].map(([label, levels]) => `
+    <div class="perception-item">
+      <p class="field-label" style="font-size:.62rem;">${label}</p>
+      <div class="perception-scale" id="scale-${label.toLowerCase()}-${id}">
+        ${levels.map((l, i) => `<button type="button" class="scale-btn" data-val="${i+1}" onclick="setScale(${id},'${label.toLowerCase()}',${i+1},this)">${l}</button>`).join('')}
+      </div>
+    </div>
+  `).join('');
+
+  return `
+    <div class="ficha-header">
+      <span class="ficha-num">FICHA #${String(id).padStart(2,'0')}</span>
+      <button class="ficha-delete" onclick="deleteFicha(${id})" title="Eliminar ficha">✕</button>
+    </div>
+
+    <!-- VISTA PREVIA DINÁMICA -->
+    <div class="ficha-preview">
+      <div class="ficha-preview-text" id="preview-${id}">Aa</div>
+      <span class="ficha-preview-hint">La vista previa cambia al escribir el nombre</span>
+    </div>
+
+    <div class="ficha-body">
+
+      <!-- NOMBRE DE LA FUENTE -->
+      <div class="field-group">
+        <label class="field-label" for="nombre-${id}">Nombre de la fuente *</label>
+        <input class="field-input" id="nombre-${id}" type="text"
+          placeholder="Ej: Playfair Display, Neue Haas Grotesk…"
+          oninput="onNombreChange(${id}, this.value); updateCompleteness(${id})">
+      </div>
+
+      <!-- DISEÑADOR / FUNDICIÓN -->
+      <div class="field-group">
+        <label class="field-label" for="disenador-${id}">Diseñador / Fundición *</label>
+        <input class="field-input" id="disenador-${id}" type="text"
+          placeholder="Ej: Jonathan Hoefler · Hoefler&Co."
+          oninput="updateCompleteness(${id})">
+      </div>
+
+      <!-- URL DE REFERENCIA -->
+      <div class="field-group">
+        <label class="field-label" for="url-${id}">URL del cartel o referencia *</label>
+        <input class="field-input" id="url-${id}" type="url"
+          placeholder="https://typographicposters.com/…"
+          oninput="updateCompleteness(${id})">
+      </div>
+
+      <!-- CATEGORÍA -->
+      <div class="field-group">
+        <label class="field-label" for="cat-${id}">Clasificación tipográfica *</label>
+        <select class="field-select" id="cat-${id}" onchange="updateCompleteness(${id})">
+          <option value="">— Selecciona —</option>
+          ${TAGS_OPCIONES.map(t => `<option value="${t}">${t}</option>`).join('')}
+        </select>
+      </div>
+
+      <!-- USO PRINCIPAL -->
+      <div class="field-group">
+        <label class="field-label" for="uso-${id}">Uso principal en diseño</label>
+        <select class="field-select" id="uso-${id}" onchange="updateCompleteness(${id})">
+          <option value="">— ¿Para qué se usa? —</option>
+          ${catOptions}
+        </select>
+      </div>
+
+      <!-- LEGIBILIDAD Y EXPRESIVIDAD -->
+      <div class="field-group">
+        <label class="field-label">Percepción visual</label>
+        <div class="perception-row">${percCols}</div>
+      </div>
+
+      <!-- POR QUÉ LA ELEGISTE -->
+      <div class="field-group">
+        <label class="field-label" for="porq-${id}">¿Por qué la elegiste? *</label>
+        <textarea class="field-textarea" id="porq-${id}"
+          placeholder="Describe en 2–3 oraciones qué te llamó la atención: su forma, su personalidad, el contexto donde la viste, la emoción que transmite…"
+          oninput="updateCompleteness(${id})"></textarea>
+      </div>
+
+      <!-- ¿EN QUÉ MARCA LA USARÍAS? -->
+      <div class="field-group">
+        <label class="field-label" for="marca-${id}">¿En qué tipo de marca la usarías?</label>
+        <input class="field-input" id="marca-${id}" type="text"
+          placeholder="Ej: marca de café artesanal, tech startup, editorial de moda…"
+          oninput="updateCompleteness(${id})">
+      </div>
+
+    </div><!-- /.ficha-body -->
+
+    <div class="ficha-footer">
+      <div class="ficha-status" id="status-${id}">
+        <span>○</span> Incompleta
+      </div>
+      <span class="ficha-completeness" id="completeness-${id}">0%</span>
+    </div>
+  `;
+}
+
+/* =========================================
+   EVENTOS Y LÓGICA DE FICHA
+   ========================================= */
+function initFichaEvents(id) {
+  // Ya están en los atributos onclick inline
+}
+
+function onNombreChange(id, val) {
+  const preview = document.getElementById(`preview-${id}`);
+  if (preview) {
+    preview.textContent = val.trim() ? val.trim().slice(0, 20) : 'Aa';
+    // Intentar cargar la fuente de Google Fonts si es conocida
+    const clean = encodeURIComponent(val.trim());
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = `https://fonts.googleapis.com/css2?family=${clean}&display=swap`;
+    document.head.appendChild(link);
+    preview.style.fontFamily = `'${val.trim()}', serif`;
+  }
+}
+
+function toggleTag(id, tag, btn) {
+  btn.classList.toggle('active');
+  updateCompleteness(id);
+}
+
+function setScale(id, dimension, val, btn) {
+  const row = btn.parentElement;
+  row.querySelectorAll('.scale-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  updateCompleteness(id);
+}
+
+function deleteFicha(id) {
+  const card = document.getElementById(`ficha-${id}`);
+  if (card) {
+    card.style.transition = 'opacity .25s, transform .25s';
+    card.style.opacity = '0';
+    card.style.transform = 'scale(.95)';
+    setTimeout(() => {
+      card.remove();
+      fichas = fichas.filter(f => f.id !== id);
+      // Mostrar empty state si no hay fichas
+      if (fichas.length === 0) {
+        const empty = document.getElementById('emptyState');
+        if (empty) empty.style.display = '';
+      }
+      updateProgress();
+      updateExport();
+    }, 260);
+  }
+}
+
+/* =========================================
+   CALCULAR COMPLETITUD DE FICHA
+   ========================================= */
+function updateCompleteness(id) {
+  const fields = [
+    document.getElementById(`nombre-${id}`)?.value?.trim(),
+    document.getElementById(`disenador-${id}`)?.value?.trim(),
+    document.getElementById(`url-${id}`)?.value?.trim(),
+    document.getElementById(`cat-${id}`)?.value,
+    document.getElementById(`porq-${id}`)?.value?.trim(),
+  ];
+  const filled = fields.filter(Boolean).length;
+  const pct = Math.round((filled / fields.length) * 100);
+
+  const el = document.getElementById(`completeness-${id}`);
+  const st = document.getElementById(`status-${id}`);
+  if (el) el.textContent = pct + '%';
+  if (st) {
+    if (pct === 100) {
+      st.innerHTML = '<span style="color:#1a9e60">●</span> Completa';
+      st.className = 'ficha-status complete';
+    } else {
+      st.innerHTML = '<span>○</span> Incompleta';
+      st.className = 'ficha-status';
+    }
+  }
+
+  // Actualizar borde de la tarjeta
+  const card = document.getElementById(`ficha-${id}`);
+  if (card && pct === 100) {
+    card.style.borderColor = '#1a9e60';
+  }
+
+  const ficha = fichas.find(f => f.id === id);
+  if (ficha) ficha.completeness = pct;
+
+  updateProgress();
+  updateExport();
+}
+
+/* =========================================
+   BARRA DE PROGRESO GLOBAL
+   ========================================= */
+function updateProgress() {
+  const complete = fichas.filter(f => f.completeness === 100).length;
+  const total = Math.max(fichas.length, 3);
+  const pct = Math.min((complete / 3) * 100, 100);
+
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressCount').textContent = `${complete} / 3`;
+
+  // Desbloquear panel de exportación
+  const panel = document.getElementById('exportPanel');
+  if (complete >= 3) {
+    panel.style.opacity = '1';
+    panel.style.pointerEvents = 'auto';
+  } else {
+    panel.style.opacity = '.35';
+    panel.style.pointerEvents = 'none';
+  }
+}
+
+/* =========================================
+   GENERAR Y COPIAR EXPORTACIÓN
+   ========================================= */
+function updateExport() {
+  const complete = fichas.filter(f => f.completeness === 100);
+  if (complete.length === 0) return;
+
+  const lines = [];
+  lines.push('═══════════════════════════════════════════');
+  lines.push('  TYPE SAFARI · FICHAS DE CAZADOR');
+  lines.push(`  Generado: ${new Date().toLocaleDateString('es-PE', { day:'2-digit', month:'long', year:'numeric' })}`);
+  lines.push('═══════════════════════════════════════════');
+  lines.push('');
+
+  complete.forEach((ficha, i) => {
+    const id = ficha.id;
+    const nombre    = document.getElementById(`nombre-${id}`)?.value?.trim() || '—';
+    const disenador = document.getElementById(`disenador-${id}`)?.value?.trim() || '—';
+    const url       = document.getElementById(`url-${id}`)?.value?.trim() || '—';
+    const cat       = document.getElementById(`cat-${id}`)?.value || '—';
+    const uso       = document.getElementById(`uso-${id}`)?.value || '—';
+    const porq      = document.getElementById(`porq-${id}`)?.value?.trim() || '—';
+    const marca     = document.getElementById(`marca-${id}`)?.value?.trim() || '—';
+
+    lines.push(`FICHA #${String(i+1).padStart(2,'0')} ─────────────────────────────`);
+    lines.push(`FUENTE        : ${nombre}`);
+    lines.push(`DISEÑADOR     : ${disenador}`);
+    lines.push(`CLASIFICACIÓN : ${cat}`);
+    lines.push(`USO PRINCIPAL : ${uso}`);
+    lines.push(`REFERENCIA    : ${url}`);
+    lines.push(``);
+    lines.push(`POR QUÉ LA ELEGÍ:`);
+    lines.push(`${porq}`);
+    lines.push(``);
+    lines.push(`LA USARÍA EN: ${marca}`);
+    lines.push('');
+  });
+
+  lines.push('═══════════════════════════════════════════');
+  lines.push('  Añade capturas de los carteles junto a');
+  lines.push('  estas fichas en tu tablero Milanote.');
+  lines.push('═══════════════════════════════════════════');
+
+  document.getElementById('exportPreview').textContent = lines.join('\n');
+}
+
+function copyExport() {
+  const text = document.getElementById('exportPreview').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const fb = document.getElementById('copyFeedback');
+    fb.classList.add('show');
+    setTimeout(() => fb.classList.remove('show'), 2200);
+  }).catch(() => {
+    // Fallback
+    const el = document.getElementById('exportPreview');
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    window.getSelection().removeAllRanges();
+    window.getSelection().addRange(range);
+    document.execCommand('copy');
+  });
+}
+</script>
+</body>
+</html>
